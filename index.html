@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From System Map to Opportunity Space | DESN9001</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #f96167;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --dark: #1a1a1a;
+            --grey: #666;
+            --light-grey: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: var(--grey);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .framework-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 5px solid var(--success);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .framework-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(30, 60, 114, 0.2);
+        }
+
+        .question-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid var(--warning);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .do-card {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--success);
+        }
+
+        .dont-card {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .opportunity-template {
+            background: white;
+            border: 3px dashed var(--primary);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        .student-example {
+            background: linear-gradient(to right, rgba(30, 60, 114, 0.05), white);
+            border-left: 6px solid var(--primary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .student-example h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .loop-badge {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .leverage-badge {
+            display: inline-block;
+            background: var(--warning);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .opportunity-statement {
+            background: white;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .worksheet-section {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .input-box {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(30, 60, 114, 0.3);
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            line-height: 2;
+        }
+
+        ul li, ol li {
+            margin: 0.5rem 0;
+        }
+
+        strong {
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .do-dont-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>From System Map to Opportunity Space</h1>
+            <p class="subtitle">DESN9001 Week 7 Workshop • Assignment 2 Task 3 Preparation</p>
+            <p style="color: var(--grey); line-height: 1.8;">
+                This workshop bridges Task 2 (System Mapping) to Task 3 (Case Study Analysis). You've identified causal loops and leverage points in your system map. Now it's time to articulate the <strong>opportunity space</strong>—what needs to change, who's affected, and where design can intervene.
+            </p>
+            <div class="warning-box">
+                ⚠️ <strong>Critical Rule:</strong> NO SOLUTIONS YET! This is about identifying problems, tensions, and gaps—not proposing what to design.
+            </div>
+        </header>
+
+        <!-- THE BRIDGE -->
+        <div class="card">
+            <h2 class="section-title">
+                <span class="step-number">🌉</span>
+                The Bridge: Loop → Tension → Opportunity
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Your system map revealed <strong>causal loops</strong> (reinforcing or balancing cycles) and <strong>leverage points</strong> (places where small interventions create large change). Now we translate these structural insights into human-centered opportunity statements.
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 1rem; margin: 2rem 0;">
+                <div style="text-align: center; background: var(--light-grey); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="color: var(--primary); font-size: 1.2rem;">LOOP</strong>
+                    <p style="color: var(--grey); margin-top: 0.5rem; font-size: 0.9rem;">What's happening<br>in the system?</p>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary);">→</div>
+                <div style="text-align: center; background: var(--light-grey); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="color: var(--accent); font-size: 1.2rem;">TENSION</strong>
+                    <p style="color: var(--grey); margin-top: 0.5rem; font-size: 0.9rem;">What's not<br>working well?</p>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary);">→</div>
+                <div style="text-align: center; background: var(--light-grey); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="color: var(--success); font-size: 1.2rem;">OPPORTUNITY</strong>
+                    <p style="color: var(--grey); margin-top: 0.5rem; font-size: 0.9rem;">Where can design<br>intervene?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 1: THREE KEY QUESTIONS -->
+        <div class="card">
+            <h2 class="section-title">
+                <span class="step-number">1</span>
+                Three Key Questions
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Before writing opportunity statements, your group must reflect on these questions. Be specific—vague answers lead to vague opportunities.
+            </p>
+
+            <div class="question-grid">
+                <div class="question-card">
+                    <div class="question-label">❌ What is NOT working well?</div>
+                    <p style="color: var(--grey); line-height: 1.7;">
+                        Look at your reinforcing loops—especially vicious cycles. What behavior is being amplified? What's getting worse over time?
+                    </p>
+                    <ul style="margin-top: 1rem; font-size: 0.95rem; color: #555;">
+                        <li>Which loop is causing the most harm?</li>
+                        <li>Where is the system stuck?</li>
+                        <li>What outcome is worsening?</li>
+                    </ul>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-label">👥 Who is AFFECTED?</div>
+                    <p style="color: var(--grey); line-height: 1.7;">
+                        Be specific about stakeholders. Don't say "people"—name actual groups experiencing the problem.
+                    </p>
+                    <ul style="margin-top: 1rem; font-size: 0.95rem; color: #555;">
+                        <li>Who experiences negative consequences?</li>
+                        <li>Who has unmet needs?</li>
+                        <li>Who lacks agency in the system?</li>
+                    </ul>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-label">🔍 What is MISSING?</div>
+                    <p style="color: var(--grey); line-height: 1.7;">
+                        Look for gaps in information, infrastructure, incentives, or support structures.
+                    </p>
+                    <ul style="margin-top: 1rem; font-size: 0.95rem; color: #555;">
+                        <li>What information isn't visible?</li>
+                        <li>What connections don't exist?</li>
+                        <li>What resources are lacking?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="framework-box">
+                <div class="framework-title">💡 Pro Tip: Use Your Leverage Point</div>
+                <p style="line-height: 1.8; color: #555;">
+                    The leverage point you identified in Task 2 should directly inform your opportunity statement. If your leverage point is "health literacy," your opportunity might be about improving access to understandable health information. The leverage point is WHERE to intervene; the opportunity statement is WHAT PROBLEM exists there.
+                </p>
+            </div>
+        </div>
+
+        <!-- STEP 2: WRITING OPPORTUNITY STATEMENTS -->
+        <div class="card">
+            <h2 class="section-title">
+                <span class="step-number">2</span>
+                Writing Opportunity Statements
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Opportunity statements articulate design spaces WITHOUT proposing solutions. They open doors rather than closing them.
+            </p>
+
+            <div class="do-dont-grid">
+                <div class="do-card">
+                    <h3 style="color: var(--success); margin-bottom: 1rem; font-size: 1.3rem;">✅ DO Use These Frames</h3>
+                    <div class="opportunity-template">
+                        "There is an opportunity to <strong>[improve/reduce/increase/support]</strong> [specific thing] for [specific people]..."
+                    </div>
+                    <div class="opportunity-template">
+                        "There is a gap in how <strong>[system/process]</strong> currently <strong>[addresses/supports/communicates]</strong> [specific issue]..."
+                    </div>
+                    <div class="opportunity-template">
+                        "There is potential to <strong>[intervene/shift/influence]</strong> [leverage point] in order to <strong>[change outcome]</strong>..."
+                    </div>
+                </div>
+
+                <div class="dont-card">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem; font-size: 1.3rem;">❌ DON'T Jump to Solutions</h3>
+                    <p style="color: #555; line-height: 1.8;">
+                        <strong>Wrong:</strong> "We will design an app that..."<br>
+                        <strong>Wrong:</strong> "Our solution is to create..."<br>
+                        <strong>Wrong:</strong> "The product should..."<br>
+                        <strong>Wrong:</strong> "Users need a platform for..."<br><br>
+                        These are all <strong>solutions</strong>, not opportunities. You're pre-determining the answer before investigating the problem space.
+                    </p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3 style="color: var(--warning); font-size: 1.3rem; margin-bottom: 1rem;">📝 Anatomy of a Good Opportunity Statement</h3>
+                <div class="opportunity-statement">
+                    <strong>"There is an opportunity to</strong> improve access to understandable health information <strong>for</strong> patients from non-English-speaking backgrounds, <strong>in order to</strong> reduce diagnostic errors and build trust in healthcare interactions."
+                </div>
+                <p style="margin-top: 1rem; color: #555; line-height: 1.8;">
+                    <strong>Why this works:</strong><br>
+                    ✓ Specific action (improve access to understandable information)<br>
+                    ✓ Specific stakeholder (non-English-speaking patients)<br>
+                    ✓ Linked to system outcome (reduce errors, build trust)<br>
+                    ✓ No predetermined solution (doesn't say "app" or "translator service")<br>
+                    ✓ Connected to leverage point (health literacy, communication quality)
+                </p>
+            </div>
+        </div>
+
+        <!-- STUDENT EXAMPLES -->
+        <div class="card">
+            <h2 class="section-title">
+                <span class="step-number">📚</span>
+                Student Examples: From Loops to Opportunities
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Here are examples based on the student system maps from your tutorials. Notice how each opportunity statement connects directly to a causal loop and leverage point.
+            </p>
+
+            <!-- Example 1: Personal Health & Wellbeing -->
+            <div class="student-example">
+                <h3>🏃 Example 1: Personal Health & Wellbeing System</h3>
+                
+                <p style="margin: 1rem 0;"><strong>Causal Loop Identified:</strong></p>
+                <div class="loop-badge">REINFORCING (R)</div>
+                <p style="margin: 1rem 0; color: #555; line-height: 1.8;">
+                    Low income → Limited time for meal prep → Reliance on processed food → Poor health outcomes → Reduced work capacity → Lower income
+                </p>
+
+                <p style="margin: 1.5rem 0;"><strong>Leverage Point:</strong></p>
+                <div class="leverage-badge">Access to Affordable Healthy Food</div>
+
+                <p style="margin: 1.5rem 0;"><strong>Three Questions Answered:</strong></p>
+                <ul style="color: #555;">
+                    <li><strong>Not working:</strong> Low-income individuals face time + cost barriers to healthy eating, creating a reinforcing poverty-illness cycle</li>
+                    <li><strong>Affected:</strong> Working families in food deserts, shift workers, people juggling multiple jobs</li>
+                    <li><strong>Missing:</strong> Affordable, convenient access to nutritious meals that fit unpredictable schedules</li>
+                </ul>
+
+                <p style="margin: 1.5rem 0;"><strong>Opportunity Statements:</strong></p>
+                <div class="opportunity-statement">
+                    1. There is an opportunity to <strong>reduce the time barrier</strong> to healthy eating for <strong>low-income working families</strong>, enabling better nutrition without requiring extensive meal preparation.
+                </div>
+                <div class="opportunity-statement">
+                    2. There is a gap in how <strong>food distribution systems</strong> currently serve <strong>shift workers and people with unpredictable schedules</strong>, who cannot access traditional grocery stores or meal services.
+                </div>
+                <div class="opportunity-statement">
+                    3. There is potential to <strong>intervene at the intersection of cost and convenience</strong> to break the reinforcing loop between economic constraint and poor health outcomes.
+                </div>
+            </div>
+
+            <!-- Example 2: Female Mental Health -->
+            <div class="student-example">
+                <h3>💜 Example 2: Female Mental Health System</h3>
+                
+                <p style="margin: 1rem 0;"><strong>Causal Loop Identified:</strong></p>
+                <div class="loop-badge">REINFORCING (R)</div>
+                <p style="margin: 1rem 0; color: #555; line-height: 1.8;">
+                    Social stigma → Treatment avoidance → Worsening symptoms → Increased isolation → Greater stigma perception
+                </p>
+
+                <p style="margin: 1.5rem 0;"><strong>Leverage Point:</strong></p>
+                <div class="leverage-badge">Stigma Reduction & Early Intervention</div>
+
+                <p style="margin: 1.5rem 0;"><strong>Three Questions Answered:</strong></p>
+                <ul style="color: #555;">
+                    <li><strong>Not working:</strong> Women avoid seeking mental health treatment due to social stigma, causing conditions to worsen before intervention</li>
+                    <li><strong>Affected:</strong> Women in culturally conservative communities, new mothers experiencing postpartum depression, women in male-dominated professions</li>
+                    <li><strong>Missing:</strong> Confidential, low-barrier entry points to mental health support that circumvent stigma</li>
+                </ul>
+
+                <p style="margin: 1.5rem 0;"><strong>Opportunity Statements:</strong></p>
+                <div class="opportunity-statement">
+                    1. There is an opportunity to <strong>create alternative pathways to mental health support</strong> for <strong>women who face cultural barriers</strong> to traditional therapy, reducing the visibility and stigma of seeking help.
+                </div>
+                <div class="opportunity-statement">
+                    2. There is a gap in how <strong>early mental health interventions</strong> are currently positioned for <strong>new mothers</strong>, who may not recognize postpartum symptoms or feel comfortable disclosing struggles.
+                </div>
+                <div class="opportunity-statement">
+                    3. There is potential to <strong>normalize mental health conversations</strong> within communities where stigma is strongest, interrupting the isolation-stigma reinforcing loop.
+                </div>
+            </div>
+
+            <!-- Example 3: Public Transportation -->
+            <div class="student-example">
+                <h3>🚇 Example 3: Public Transportation System</h3>
+                
+                <p style="margin: 1rem 0;"><strong>Causal Loop Identified:</strong></p>
+                <div class="loop-badge">REINFORCING (R)</div>
+                <p style="margin: 1rem 0; color: #555; line-height: 1.8;">
+                    Poor service quality → Low ridership → Reduced revenue → Budget cuts → Further service degradation
+                </p>
+
+                <p style="margin: 1.5rem 0;"><strong>Leverage Point:</strong></p>
+                <div class="leverage-badge">User Experience & Service Reliability</div>
+
+                <p style="margin: 1.5rem 0;"><strong>Three Questions Answered:</strong></p>
+                <ul style="color: #555;">
+                    <li><strong>Not working:</strong> Confusing routes, unreliable schedules, and poor wayfinding drive potential riders back to private vehicles, perpetuating low ridership</li>
+                    <li><strong>Affected:</strong> Non-English speakers, elderly passengers, tourists, people with disabilities, first-time users</li>
+                    <li><strong>Missing:</strong> Clear, accessible information that makes public transport feel navigable and trustworthy to hesitant users</li>
+                </ul>
+
+                <p style="margin: 1.5rem 0;"><strong>Opportunity Statements:</strong></p>
+                <div class="opportunity-statement">
+                    1. There is an opportunity to <strong>improve wayfinding and route comprehension</strong> for <strong>infrequent or first-time users</strong>, reducing the intimidation factor that keeps people in private vehicles.
+                </div>
+                <div class="opportunity-statement">
+                    2. There is a gap in how <strong>real-time service information</strong> currently reaches <strong>non-English speakers and elderly passengers</strong>, who struggle with app-based systems.
+                </div>
+                <div class="opportunity-statement">
+                    3. There is potential to <strong>rebuild trust in service reliability</strong> through transparent communication during disruptions, converting one-time negative experiences into retained users.
+                </div>
+            </div>
+
+            <!-- Example 4: Fast Fashion -->
+            <div class="student-example">
+                <h3>👚 Example 4: Fast Fashion Consumption & Waste</h3>
+                
+                <p style="margin: 1rem 0;"><strong>Causal Loop Identified:</strong></p>
+                <div class="loop-badge">REINFORCING (R)</div>
+                <p style="margin: 1rem 0; color: #555; line-height: 1.8;">
+                    Social media exposure → Trend velocity → Consumer FOMO → Purchase frequency → Disposal volume → Normalized disposability → More social content
+                </p>
+
+                <p style="margin: 1.5rem 0;"><strong>Leverage Point:</strong></p>
+                <div class="leverage-badge">Consumer Awareness & Value Perception</div>
+
+                <p style="margin: 1.5rem 0;"><strong>Three Questions Answered:</strong></p>
+                <ul style="color: #555;">
+                    <li><strong>Not working:</strong> Consumers lack visibility into environmental cost and garment lifespan at point of purchase, reinforcing disposability mindset</li>
+                    <li><strong>Affected:</strong> Young consumers driven by social media trends, budget-conscious shoppers equating cheap with value, people unaware of textile waste impact</li>
+                    <li><strong>Missing:</strong> Transparent information about clothing durability, cost-per-wear, and environmental impact at moment of purchase decision</li>
+                </ul>
+
+                <p style="margin: 1.5rem 0;"><strong>Opportunity Statements:</strong></p>
+                <div class="opportunity-statement">
+                    1. There is an opportunity to <strong>make garment lifespan and environmental cost visible</strong> to <strong>consumers at point of purchase</strong>, shifting value perception from price-per-item to cost-per-wear.
+                </div>
+                <div class="opportunity-statement">
+                    2. There is a gap in how <strong>secondhand and rental alternatives</strong> are currently positioned for <strong>trend-conscious social media users</strong>, who perceive them as less desirable than new fast fashion.
+                </div>
+                <div class="opportunity-statement">
+                    3. There is potential to <strong>interrupt the trend-disposal cycle</strong> by creating social visibility around clothing longevity and versatile styling, countering the disposability narrative.
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKSHEET -->
+        <div class="card" style="background: linear-gradient(135deg, #f5f7fa, #c3cfe2);">
+            <h2 class="section-title">
+                <span class="step-number">✍️</span>
+                Your Turn: Opportunity Worksheet
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Work through this as a group. Write your answers in the text boxes below, then use them to craft 2-3 opportunity statements.
+            </p>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Your System Map Context</h3>
+                
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">Which causal loop are you focusing on?</label>
+                <textarea class="input-box" placeholder="Describe the reinforcing or balancing loop you identified in Task 2..."></textarea>
+
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">What is your leverage point?</label>
+                <textarea class="input-box" placeholder="Name the variable or node where intervention would create disproportionate change..."></textarea>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Three Key Questions</h3>
+                
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">❌ What is NOT working well in this system?</label>
+                <textarea class="input-box" placeholder="Be specific about what behavior, outcome, or dynamic is problematic..."></textarea>
+
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">👥 Who is AFFECTED by this problem?</label>
+                <textarea class="input-box" placeholder="Name specific stakeholder groups—not 'people' or 'users'..."></textarea>
+
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">🔍 What is MISSING that could address this?</label>
+                <textarea class="input-box" placeholder="What information, infrastructure, support, or connection is absent?"></textarea>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Draft Opportunity Statements</h3>
+                <p style="color: var(--grey); margin-bottom: 1.5rem;">Write 2-3 opportunity statements using the frames provided earlier. Remember: NO SOLUTIONS YET!</p>
+                
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">Opportunity Statement 1:</label>
+                <textarea class="input-box" placeholder="There is an opportunity to..."></textarea>
+
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">Opportunity Statement 2:</label>
+                <textarea class="input-box" placeholder="There is a gap in how..."></textarea>
+
+                <label style="font-weight: 700; display: block; margin-top: 1.5rem;">Opportunity Statement 3 (optional):</label>
+                <textarea class="input-box" placeholder="There is potential to..."></textarea>
+            </div>
+        </div>
+
+        <!-- CONNECTING TO CASE STUDIES -->
+        <div class="card">
+            <h2 class="section-title">
+                <span class="step-number">🔗</span>
+                Connecting to Case Studies (Task 3)
+            </h2>
+            <p style="color: var(--grey); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Once you've defined your opportunity space, you're ready for Task 3: finding and analyzing real-world cases that address similar challenges.
+            </p>
+
+            <div class="framework-box">
+                <div class="framework-title">📋 Your Case Study Should...</div>
+                <ol style="color: #555; line-height: 2;">
+                    <li><strong>Relate to your causal loop:</strong> The case should address a similar dynamic or tension in its system</li>
+                    <li><strong>Target your leverage point:</strong> It should intervene at a comparable place in the system structure</li>
+                    <li><strong>Serve your opportunity:</strong> The case offers insights about how to address the gap you've identified</li>
+                    <li><strong>Provide transferable learnings:</strong> Even if it's a different domain, the design approach should teach you something applicable</li>
+                </ol>
+            </div>
+
+            <div class="example-box">
+                <h3 style="color: var(--warning); font-size: 1.3rem; margin-bottom: 1rem;">🎯 Case Study Direction Examples</h3>
+                <p style="line-height: 1.8; color: #555; margin-bottom: 1rem;">
+                    <strong>If your opportunity is about health literacy for non-English speakers:</strong>
+                </p>
+                <ul style="color: #555; line-height: 1.8; margin-left: 2rem;">
+                    <li><strong>Direct competitor:</strong> HealthDirect Australia's multilingual health advice service</li>
+                    <li><strong>Adjacent industry:</strong> Duolingo's approach to language learning for low-literacy users</li>
+                    <li><strong>Different country:</strong> Singapore's HealthHub app with multilingual support</li>
+                    <li><strong>Policy example:</strong> UK NHS language access requirements</li>
+                </ul>
+
+                <p style="line-height: 1.8; color: #555; margin: 1.5rem 0 1rem 0;">
+                    <strong>If your opportunity is about fast fashion transparency:</strong>
+                </p>
+                <ul style="color: #555; line-height: 1.8; margin-left: 2rem;">
+                    <li><strong>Start-up:</strong> Good On You's brand rating app</li>
+                    <li><strong>Established brand:</strong> Patagonia's Worn Wear program</li>
+                    <li><strong>Platform:</strong> Depop's social resale model</li>
+                    <li><strong>Policy:</strong> France's durability labeling law</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+            <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">✅ Checklist: Are You Ready for Task 3?</h2>
+            <ul style="font-size: 1.1rem; line-height: 2.2; margin-left: 2rem;">
+                <li>We've identified a specific causal loop from our system map</li>
+                <li>We've named our leverage point (where intervention creates disproportionate change)</li>
+                <li>We've answered all three key questions (What's not working? Who's affected? What's missing?)</li>
+                <li>We've written 2-3 opportunity statements that DON'T include solutions</li>
+                <li>Our opportunity statements connect to our leverage point</li>
+                <li>We're ready to search for case studies that address similar dynamics</li>
+            </ul>
+            <p style="margin-top: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                Due Date: Task 3 Case Study is due Thursday, April 30 at 23:59<br>
+                Next Steps: Use the Case Study Template (available on Canvas) to analyze your chosen case
+            </p>
+        </div>
+
+        <footer style="text-align: center; color: white; margin: 3rem 0 1rem 0;">
+            <p>DESN9001 Design Practice and Management • University of Sydney • 2026</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Week 7 Tutorial Resource • Assignment 2 Tasks 2 → 3 Bridge</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;">Created by Jessie Li for Tutorial Use • April 16 2026 • </p>
+        
+        </footer>
+    </div>
+
+    <script>
+        // Auto-save to localStorage
+        document.querySelectorAll('.input-box').forEach(textarea => {
+            const key = `desn9001_${textarea.placeholder.substring(0, 30)}`;
+            
+            // Load saved content
+            const saved = localStorage.getItem(key);
+            if (saved) textarea.value = saved;
+            
+            // Save on change
+            textarea.addEventListener('input', () => {
+                localStorage.setItem(key, textarea.value);
+            });
+        });
+
+        console.log('💡 Pro tip: Your answers are automatically saved in your browser!');
+    </script>
+</body>
+</html>
